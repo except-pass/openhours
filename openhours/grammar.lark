@@ -1,0 +1,86 @@
+// Grammar for Schedule DSL (v0.3)
+// Supports human-readable schedule definitions with states, rules, and holidays
+
+?start: schedule
+
+schedule: "schedule" "for" state_list ":" NEWLINE schedule_item*
+
+state_list: state ("and" state)+ ("," state)*
+
+schedule_item: default_rule | rule
+
+default_rule: "-" state OTHERWISE NEWLINE
+
+rule: "-" state "on" scope time_window? exception? NEWLINE
+
+state: NAME
+
+scope: week_bucket
+     | day_list
+     | specific_date
+     | date_range
+     | monthly_ordinal
+     | holiday_set
+     | named_holiday
+
+week_bucket: WEEK_BUCKET
+
+day_list: weekday ("," weekday)*
+
+weekday: WEEKDAY_NAME
+
+specific_date: DATE
+
+date_range: DATE "to" DATE
+
+monthly_ordinal: ordinal weekday "of" ("the")? "month"i month_constraint?
+
+ordinal: ORDINAL
+
+month_constraint: "of" month_list
+
+month_list: month_name ("," month_name)*
+
+month_name: MONTH_NAME
+
+holiday_set: HOLIDAY_SET_NAME
+
+named_holiday: HOLIDAY_NAME
+
+time_window: "from" time_value "to" time_value
+
+time_value: TIME_24H | TIME_12H
+
+exception: "except" "on" scope
+
+// Terminals
+DATE: /\d{4}-\d{2}-\d{2}/
+
+TIME_24H: /24:00(:00)?/ | /([0-1]?[0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9])?/ | /[0-2]?[0-9]/
+
+TIME_12H: /([1-9]|1[0-2])(\s*)?(:|\.)?(\s*)?([0-5][0-9])?(\s*)?(a\.?m\.?|p\.?m\.?|am|pm)/i
+
+HOLIDAY_SET_NAME: "US holidays"i | "UK holidays"i | "CA holidays"i
+
+HOLIDAY_NAME: "easter"i | "thanksgiving"i | "christmas"i | "new year"i | "new years day"i
+            | "independence day"i | "labor day"i | "memorial day"i | "veterans day"i
+            | "martin luther king"i | "presidents day"i | "columbus day"i
+
+WEEK_BUCKET: "weekdays"i | "weekends"i
+
+ORDINAL: "first"i | "second"i | "third"i | "fourth"i | "fifth"i | "last"i
+
+WEEKDAY_NAME: "monday"i | "tuesday"i | "wednesday"i | "thursday"i | "friday"i | "saturday"i | "sunday"i
+
+MONTH_NAME: "january"i | "february"i | "march"i | "april"i | "may"i | "june"i
+          | "july"i | "august"i | "september"i | "october"i | "november"i | "december"i
+
+// Keyword for default rule (must come before NAME to take precedence)
+OTHERWISE: "otherwise"i
+
+NAME: /[a-zA-Z_][a-zA-Z0-9_]*/
+
+%import common.WS_INLINE
+%import common.NEWLINE
+
+%ignore WS_INLINE

@@ -1,0 +1,23 @@
+{
+  "version": "1",
+  "timezone": "UTC",
+  "weekly": [
+    {
+      "weekdays": ["MO", "TU", "WE", "TH", "FR"],
+      "start": "08:00",
+      "end": "20:00"
+    },
+    {
+      "weekdays": ["SA"],
+      "start": "10:00",
+      "end": "16:00"
+    }
+  ],
+  "one_off_open": [],
+  "closures": [
+    "2025-12-25",
+    "2025-12-26",
+    "2026-01-01"
+  ],
+  "notes": "Global customer support hours (8am-8pm UTC weekdays, limited Saturday hours)"
+}

@@ -1,0 +1,27 @@
+{
+  "version": "1",
+  "timezone": "America/Denver",
+  "weekly": [
+    {
+      "weekdays": ["MO", "TU", "WE", "TH", "FR"],
+      "start": "05:00",
+      "end": "11:00"
+    },
+    {
+      "weekdays": ["MO", "TU", "WE", "TH", "FR"],
+      "start": "16:00",
+      "end": "22:00"
+    },
+    {
+      "weekdays": ["SA", "SU"],
+      "start": "07:00",
+      "end": "19:00"
+    }
+  ],
+  "one_off_open": [],
+  "closures": [
+    "2025-12-25",
+    "2026-01-01"
+  ],
+  "notes": "Gym with peak hours morning and evening on weekdays, full day access on weekends"
+}

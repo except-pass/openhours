@@ -1,0 +1,30 @@
+{
+  "version": "1",
+  "timezone": "America/New_York",
+  "weekly": [
+    {
+      "weekdays": ["MO", "TU", "WE", "TH"],
+      "start": "10:00",
+      "end": "20:00"
+    },
+    {
+      "weekdays": ["FR", "SA"],
+      "start": "10:00",
+      "end": "17:00"
+    },
+    {
+      "weekdays": ["SU"],
+      "start": "13:00",
+      "end": "17:00"
+    }
+  ],
+  "one_off_open": [],
+  "closures": [
+    "2025-11-27",
+    "2025-12-24",
+    "2025-12-25",
+    "2025-12-31",
+    "2026-01-01"
+  ],
+  "notes": "Public library hours with extended weekday hours and holiday closures"
+}

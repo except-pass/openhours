@@ -1,0 +1,25 @@
+{
+  "version": "1",
+  "timezone": "America/Chicago",
+  "weekly": [
+    {
+      "weekdays": ["MO", "TU", "WE", "TH", "FR"],
+      "start": "06:00",
+      "end": "20:00"
+    }
+  ],
+  "one_off_open": [
+    {
+      "start": "2025-11-16T08:00:00-06:00",
+      "end": "2025-11-16T14:00:00-06:00"
+    }
+  ],
+  "closures": [
+    "2025-11-27",
+    "2025-11-28",
+    "2025-12-24",
+    "2025-12-25",
+    "2026-01-01"
+  ],
+  "notes": "Building access hours with holiday closures and special Saturday event on Nov 16"
+}
